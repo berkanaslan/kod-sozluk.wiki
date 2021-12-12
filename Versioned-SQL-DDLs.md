@@ -1,26 +1,26 @@
 # Init -> 0.0.1-SNAPSHOT
 
 ```
-CREATE TABLE `user`
+create table user
 (
-    `id`                 bigint       NOT NULL AUTO_INCREMENT,
-    `created_by`         varchar(255) DEFAULT NULL,
-    `creation_date`      datetime(6)  DEFAULT NULL,
-    `last_modified_by`   varchar(255) DEFAULT NULL,
-    `last_modified_date` datetime(6)  DEFAULT NULL,
-    `blocked`            bit(1)       NOT NULL,
-    `email`              varchar(255) DEFAULT NULL,
-    `enabled`            bit(1)       NOT NULL,
-    `first_name`         varchar(255) DEFAULT NULL,
-    `last_name`          varchar(255) DEFAULT NULL,
-    `password`           varchar(255) NOT NULL,
-    `role`               varchar(255) DEFAULT NULL,
-    `username`           varchar(255) NOT NULL,
-    PRIMARY KEY (`id`),
-    UNIQUE KEY `UK_sb8bbouer5wak8vyiiy4pf2bx` (`username`),
-    KEY `IDXsb8bbouer5wak8vyiiy4pf2bx` (`username`)
-) ENGINE = InnoDB
-  AUTO_INCREMENT = 2
-  DEFAULT CHARSET = utf8mb4
-  COLLATE = utf8mb4_0900_ai_ci
+    id                 bigint auto_increment
+        primary key,
+    created_by         varchar(255) null,
+    creation_date      datetime(6)  null,
+    last_modified_by   varchar(255) null,
+    last_modified_date datetime(6)  null,
+    blocked            bit          not null,
+    email              varchar(255) not null,
+    enabled            bit          not null,
+    first_name         varchar(255) not null,
+    last_name          varchar(255) not null,
+    password           varchar(255) not null,
+    role               varchar(255) not null,
+    username           varchar(255) not null,
+    constraint UK_sb8bbouer5wak8vyiiy4pf2bx
+        unique (username)
+);
+
+create index IDXsb8bbouer5wak8vyiiy4pf2bx
+    on user (username);
 ```
