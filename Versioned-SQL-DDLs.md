@@ -12,11 +12,13 @@ create table user
     blocked            bit          not null,
     email              varchar(255) not null,
     enabled            bit          not null,
-    first_name         varchar(255) not null,
-    last_name          varchar(255) not null,
+    first_name         varchar(255) null,
+    last_name          varchar(255) null,
     password           varchar(255) not null,
     role               varchar(255) not null,
     username           varchar(255) not null,
+    constraint UK_ob8kqyqqgmefl0aco34akdtpe
+        unique (email),
     constraint UK_sb8bbouer5wak8vyiiy4pf2bx
         unique (username)
 );
