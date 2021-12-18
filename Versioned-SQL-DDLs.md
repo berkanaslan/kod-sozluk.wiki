@@ -74,11 +74,11 @@ create table entry
 ```
 create table entry_favorites
 (
-    entry_id     bigint not null,
-    favorites_id bigint not null,
-    constraint FK5jb4qe79sd14yfmgnrn60xxeb
-        foreign key (favorites_id) references user (id),
+    entry_id bigint not null,
+    user_id  bigint not null,
     constraint FKk9lc0njl373x291id27ry9kp1
-        foreign key (entry_id) references entry (id)
+        foreign key (entry_id) references entry (id),
+    constraint FKqenjay2ignl2k4tw1ug0hoojf
+        foreign key (user_id) references user (id)
 );
 ```
